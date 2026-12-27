@@ -1,0 +1,6 @@
+@RiraTodoApi_HostAddress = http://localhost:5079
+
+GET {{RiraTodoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
