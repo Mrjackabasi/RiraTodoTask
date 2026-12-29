@@ -22,7 +22,7 @@ namespace RiraTodoApi.Services
                 Title = request.Title.Trim(),
                 Description = request.Description?.Trim(),
                 IsCompleted = false,
-                DueDate = request.DueDate
+                DueDate = request.DueDate!.Value
 
             };
             await repository.AddAsync(task, cancellationToken);
@@ -62,9 +62,9 @@ namespace RiraTodoApi.Services
                 return null;
 
             task.Title = request.Title.Trim();
-            task.Description = request.Description.Trim();
+            task.Description = request.Description?.Trim();
             task.IsCompleted = request.IsCompleted;
-            task.DueDate=request.DueDate;
+            task.DueDate = request.DueDate!.Value;
             await repository.SaveChangeAsync(cancellationToken);
             return MapToResponse(task);
 
