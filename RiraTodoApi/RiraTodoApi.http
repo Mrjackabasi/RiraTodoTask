@@ -1,6 +1,50 @@
-@RiraTodoApi_HostAddress = http://localhost:5079
+@baseUrl =  http://localhost:5079
+@taskId = 00000000-0000-0000-0000-000000000001
 
-GET {{RiraTodoApi_HostAddress}}/weatherforecast/
+### 1. دریافت همه وظایف (انتظار: 200 OK)
+GET {{baseUrl}}/api/tasks
 Accept: application/json
 
-###
+### 2. ایجاد وظیفه جدید (انتظار: 201 Created)
+# @name createTask
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "انجام تسک فنی ریرا",
+  "description": "پیاده‌سازی CRUD کامل با ASP.NET Core و SQL Server",
+  "dueDate": "2027-01-10T12:00:00"
+}
+
+### 3. دریافت جزئیات وظیفه ایجادشده با Id (انتظار: 200 OK)
+@createdId = {{createTask.response.body.id}}
+GET {{baseUrl}}/api/tasks/{{createdId}}
+Accept: application/json
+
+### 4. به‌روزرسانی وظیفه (انتظار: 200 OK)
+PUT {{baseUrl}}/api/tasks/{{createdId}}
+Content-Type: application/json
+
+{
+  "title": "انجام تسک فنی ریرا (ویرایش‌شده)",
+  "description": "مستندات و تست‌ها تکمیل شد",
+  "isCompleted": true,
+  "dueDate": "2027-01-12T12:00:00"
+}
+
+### 5. تست خطای Validation - عنوان خالی و تاریخ گذشته (انتظار: 400 Bad Request)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "تست ورودی نامعتبر",
+  "dueDate": "2020-01-01T00:00:00"
+}
+
+### 6. تست وظیفه ناموجود (انتظار: 404 Not Found)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+Accept: application/json
+
+### 7. حذف وظیفه (انتظار: 204 No Content)
+DELETE {{baseUrl}}/api/tasks/{{createdId}}
